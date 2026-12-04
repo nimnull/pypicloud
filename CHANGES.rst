@@ -2,24 +2,14 @@ Changelog
 =========
 If you are upgrading an existing installation, read :ref:`the instructions <upgrade>`
 
-Unreleased
-----------
-* The cache of upstream releases holds at most 1000 package names, so requests
-  for names that do not exist no longer grow the process without limit
-* A failed request to the fallback index is no longer cached, so an upstream
-  outage stops hiding a package for the next 16 minutes
-* The download endpoint closes the file it streams instead of leaving it to the
-  garbage collector
-* Permission names are available as ``pypicloud.access.Permission``, a
-  ``StrEnum`` whose members compare equal to the strings the backends store
-* Refreshed the lockfile: smart-open 10.0.0, pyramid-tm 2.7, redis 8.2.0,
-  boto3 1.44.9
-
-2.0.0a1 - 2026/11/20
---------------------
+2.0.0 - 2026/12/04
+------------------
 This is a breaking release. It requires Python 3.14, it replaces four
 unmaintained dependencies, and **every stored password has to be set again**.
 Read `Upgrade notes`_ before deploying it.
+
+These notes list the changes since 1.3.12, including those first shipped in the
+2.0.0a1 pre-release of 2026/11/20.
 
 Runtime
 ~~~~~~~
@@ -45,6 +35,17 @@ Runtime
   ``datetime.now(UTC)`` and ``datetime.fromtimestamp(ts, UTC)``
 * **Breaking**: ``FileStorage.get_path()``, ``get_metadata_path()`` and
   ``path_to_meta_path()`` return ``pathlib.Path`` instead of ``str``
+* Permission names are available as ``pypicloud.access.Permission``, a
+  ``StrEnum`` whose members compare equal to the strings the backends store
+
+Fixes
+~~~~~
+* The cache of upstream releases holds at most 1000 package names, so requests
+  for names that do not exist no longer grow the process without limit
+* A failed request to the fallback index is no longer cached, so an upstream
+  outage stops hiding a package for the next 16 minutes
+* The download endpoint closes the file it streams instead of leaving it to the
+  garbage collector
 
 Dependencies
 ~~~~~~~~~~~~
@@ -66,6 +67,8 @@ Dependencies
   directly instead of relying on ``zope.sqlalchemy`` to pull it in
 * Require ``psycopg`` (version 3) instead of ``psycopg2`` for Postgres, following
   SQLAlchemy 2.1's default driver for ``postgresql://``
+* Lock smart-open 10.0.0, pyramid-tm 2.7, redis 8.2.0 and boto3 1.44.9, which
+  the published image installs
 
 Deployment
 ~~~~~~~~~~
@@ -75,6 +78,10 @@ Deployment
   unprivileged user, and drops privileges itself when started as root. Every
   storage, cache and access backend is installed, and any setting can be
   overridden with a ``PPC_``-prefixed environment variable
+* 2.x is not published to PyPI, where ``pypicloud`` remains upstream 1.3.12.
+  Install it from GitHub with
+  ``pip install "pypicloud[server] @ git+https://github.com/nimnull/pypicloud"``,
+  or run the image
 * ``ppc-create-s3-sync`` and ``ppc-build-lambda-bundle`` are unsupported. They
   build a Lambda bundle around virtualenv 15.1.0 from 2017, no test covers them,
   and both now say so when they run

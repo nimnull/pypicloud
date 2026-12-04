@@ -11,16 +11,19 @@ modernized for Python 3.14. Source and issues:
 
 | Tag | Platforms |
 |---|---|
-| `2.0.0a1`, `latest` | `linux/amd64`, `linux/arm64` |
+| `2.0.0`, `2.0`, `latest` | `linux/amd64`, `linux/arm64` |
+| `2.0.0a1` | `linux/amd64`, `linux/arm64` |
 
-`latest` currently points at an alpha. Read *Upgrading from 1.x* before using it
-with an existing deployment.
+Each release moves its `X.Y` tag and `latest`. A pre-release (`a`, `b` or `rc`)
+gets only its full version tag. Read *Upgrading from 1.x* before you point an
+existing deployment at 2.0.
 
 ## Quick start
 
 ```bash
 # Write a config file (prompts for storage, cache and auth backends)
-pip install pypicloud && ppc-make-config -r config.ini
+docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD":/out \
+    nimnull/pypicloud ppc-make-config -r /out/config.ini
 
 docker run -p 8080:8080 \
     -v $PWD/config.ini:/etc/pypicloud/config.ini:ro \
