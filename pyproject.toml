@@ -102,7 +102,6 @@ dev = [
     { include-group = "test" },
     { include-group = "docs" },
     "bump-my-version",
-    "twine",
 ]
 
 [tool.hatch.version]

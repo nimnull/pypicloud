@@ -25,7 +25,7 @@ the WSGI server because it's easy to set up.
 
 .. code-block:: bash
 
-    (mypypi)$ pip install pypicloud[server]
+    (mypypi)$ pip install "pypicloud[server] @ git+https://github.com/nimnull/pypicloud"
 
 Configuration
 -------------
